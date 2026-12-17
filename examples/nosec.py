@@ -16,3 +16,4 @@ subprocess.Popen('/bin/ls *', shell=True)  # nosec subprocess_popen_with_shell_e
 subprocess.Popen('/bin/ls *', shell=True) # type: ... # noqa: E501 ; pylint: disable=line-too-long # nosec
 subprocess.Popen('#nosec', shell=True) # nosec B607, B101
 subprocess.Popen('#nosec', shell=True) # nosec B602, subprocess_popen_with_shell_equals_true
+subprocess.Popen('#nosec', shell=True) # nosec B607,B602

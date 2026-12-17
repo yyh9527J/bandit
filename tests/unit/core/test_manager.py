@@ -393,3 +393,14 @@ class ManagerTests(testtools.TestCase):
                 [issue_a, issue_b], [issue_a, issue_b, issue_c]
             ),
         )
+
+    def test_parse_nosec_comment_with_bare_comma_separated_tests(self):
+        # test ids separated by a bare comma must all be parsed
+        self.assertEqual(
+            {"B602", "B607"},
+            manager._parse_nosec_comment("# nosec B607,B602"),
+        )
+        self.assertEqual(
+            {"B602", "B607"},
+            manager._parse_nosec_comment("# nosec B607, B602"),
+        )
